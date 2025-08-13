@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    image: nicholasporta/parking-backend:1.0.0
+    container_name: parking-backend
+    ports:
+      - "8090:8090"
+    depends_on:
+      - mongodb
+
+  frontend:
+    image: nicholasporta/parking-frontend:1.0.0
+    container_name: parking-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
